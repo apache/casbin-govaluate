@@ -153,6 +153,66 @@ func TestConstantParsing(test *testing.T) {
 			},
 		},
 		{
+			Name:  "Single time, RFC3339, UTC",
+			Input: "'2014-01-02T14:12:22Z'",
+			Expected: []ExpressionToken{
+				{
+					Kind:  TIME,
+					Value: time.Date(2014, time.January, 2, 14, 12, 22, 0, time.UTC),
+				},
+			},
+		},
+		{
+			Name:  "Single time, RFC3339, UTC with milliseconds",
+			Input: "'2014-01-02T14:12:22.345Z'",
+			Expected: []ExpressionToken{
+				{
+					Kind:  TIME,
+					Value: time.Date(2014, time.January, 2, 14, 12, 22, 345000000, time.UTC),
+				},
+			},
+		},
+		{
+			Name:  "Single time, RFC3339, UTC with nanoseconds",
+			Input: "'2014-01-02T14:12:22.345678901Z'",
+			Expected: []ExpressionToken{
+				{
+					Kind:  TIME,
+					Value: time.Date(2014, time.January, 2, 14, 12, 22, 345678901, time.UTC),
+				},
+			},
+		},
+		{
+			Name:  "Single time, ISO8601, UTC with hh",
+			Input: "'2014-01-02T14Z'",
+			Expected: []ExpressionToken{
+				{
+					Kind:  TIME,
+					Value: time.Date(2014, time.January, 2, 14, 0, 0, 0, time.UTC),
+				},
+			},
+		},
+		{
+			Name:  "Single time, ISO8601, UTC with hh:mm",
+			Input: "'2014-01-02T14:12Z'",
+			Expected: []ExpressionToken{
+				{
+					Kind:  TIME,
+					Value: time.Date(2014, time.January, 2, 14, 12, 0, 0, time.UTC),
+				},
+			},
+		},
+		{
+			Name:  "Single time, unix date",
+			Input: "'Thu Jan  2 14:12:22 UTC 2014'",
+			Expected: []ExpressionToken{
+				{
+					Kind:  TIME,
+					Value: time.Date(2014, time.January, 2, 14, 12, 22, 0, time.UTC),
+				},
+			},
+		},
+		{
 			Name:  "Single boolean",
 			Input: "true",
 			Expected: []ExpressionToken{

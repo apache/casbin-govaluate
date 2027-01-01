@@ -517,21 +517,23 @@ func tryParseTime(candidate string) (time.Time, bool) {
 		return time.Now(), false
 	}
 
+	// The lengths allow for a "Z" instead of a numeric offset, 1 to 9 digits of
+	// fractional seconds, and zone names from "UTC" to "GMT+12".
 	timeFormats := [...]timeFormat{
 		{time.ANSIC, len(time.ANSIC) - 1, len(time.ANSIC)},
-		{time.UnixDate, len(time.UnixDate) - 1, len(time.ANSIC)},
+		{time.UnixDate, len(time.UnixDate) - 1, len(time.UnixDate) + 3},
 		{time.RubyDate, len(time.RubyDate), len(time.RubyDate)},
 		{time.Kitchen, len(time.Kitchen), len(time.Kitchen) + 1},
-		{time.RFC3339, len(time.RFC3339), len(time.RFC3339)},
-		{time.RFC3339Nano, len(time.RFC3339Nano), len(time.RFC3339Nano)},
+		{time.RFC3339, 20, 25},
+		{time.RFC3339Nano, 22, 35},
 		{"2006-01-02", 10, 10},                         // RFC 3339
 		{"2006-01-02 15:04", 16, 16},                   // RFC 3339 with minutes
 		{"2006-01-02 15:04:05", 19, 19},                // RFC 3339 with seconds
 		{"2006-01-02 15:04:05-07:00", 25, 25},          // RFC 3339 with seconds and timezone
-		{"2006-01-02T15Z0700", 18, 18},                 // ISO8601 with hour
-		{"2006-01-02T15:04Z0700", 21, 21},              // ISO8601 with minutes
-		{"2006-01-02T15:04:05Z0700", 24, 24},           // ISO8601 with seconds
-		{"2006-01-02T15:04:05.999999999Z0700", 34, 34}, // ISO8601 with nanoseconds
+		{"2006-01-02T15Z0700", 14, 18},                 // ISO8601 with hour
+		{"2006-01-02T15:04Z0700", 17, 21},              // ISO8601 with minutes
+		{"2006-01-02T15:04:05Z0700", 20, 24},           // ISO8601 with seconds
+		{"2006-01-02T15:04:05.999999999Z0700", 22, 34}, // ISO8601 with nanoseconds
 	}
 
 	for _, format := range timeFormats {
