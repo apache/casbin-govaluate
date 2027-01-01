@@ -147,6 +147,11 @@ func TestParsingFailure(test *testing.T) {
 			Expected: UNCLOSED_QUOTES,
 		},
 		{
+			Name:     "Mismatched quotes",
+			Input:    `'foo"`,
+			Expected: UNCLOSED_QUOTES,
+		},
+		{
 
 			Name:     "Constant regex pattern fail to compile",
 			Input:    "foo =~ '[abc'",

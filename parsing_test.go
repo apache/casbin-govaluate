@@ -103,6 +103,26 @@ func TestConstantParsing(test *testing.T) {
 			},
 		},
 		{
+			Name:  "Double quotes in a single-quoted string",
+			Input: `'say "hello"'`,
+			Expected: []ExpressionToken{
+				{
+					Kind:  STRING,
+					Value: `say "hello"`,
+				},
+			},
+		},
+		{
+			Name:  "Apostrophe in a double-quoted string",
+			Input: `"don't"`,
+			Expected: []ExpressionToken{
+				{
+					Kind:  STRING,
+					Value: "don't",
+				},
+			},
+		},
+		{
 			Name:  "Single time, RFC3339, only date",
 			Input: "'2014-01-02'",
 			Expected: []ExpressionToken{

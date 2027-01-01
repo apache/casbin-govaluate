@@ -185,8 +185,8 @@ What operators and types does this support?
 * Comparators: `>` `>=` `<` `<=` `==` `!=` `=~` `!~`
 * Logical ops: `||` `&&`
 * Numeric constants, as 64-bit floating point (`12345.678`)
-* String constants (single quotes: `'foobar'`)
-* Date constants (single quotes, using any permutation of RFC3339, ISO8601, ruby date, or unix date; date parsing is automatically tried with any string constant)
+* String constants use matching single or double quotes, such as `'say "hello"'` or `"don't"`.
+* Date constants use the same quotes. The parser tries RFC3339, ISO8601, ruby date, and unix date formats for every string constant.
 * Boolean constants: `true` `false`
 * Parenthesis to control order of evaluation `(` `)`
 * Arrays (anything separated by `,` within parenthesis: `(1, 2, 'foo')`)

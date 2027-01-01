@@ -89,7 +89,7 @@ func readToken(stream *lexerStream, state lexerState, functions map[string]Expre
 	var err error
 
 	// numeric is 0-9, or . or 0x followed by digits
-	// string starts with '
+	// string starts and ends with matching single or double quotes
 	// variable is alphanumeric, always starts with a letter
 	// bracket always means variable
 	// symbols are anything non-alphanumeric
@@ -207,7 +207,9 @@ func readToken(stream *lexerStream, state lexerState, functions map[string]Expre
 		}
 
 		if !isNotQuote(character) {
-			tokenValue, completed = readUntilFalse(stream, true, false, true, isNotQuote)
+			tokenValue, completed = readUntilFalse(stream, true, false, true, func(r rune) bool {
+				return r != character
+			})
 
 			if !completed {
 				return ExpressionToken{}, errors.New("unclosed string literal"), false
